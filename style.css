@@ -32,11 +32,13 @@ body {
   background-color: var(--color-accent);
   color: var(--color-white);
   border-radius: 8px;
-  transition: background-color 0.2s ease;
+  transition: transform 0.5s ease;
 }
 .btn:hover {
   background-color: #a96a2c;
   color: var(--color-white);
+  transform: scale(1.05);
+  transition: transform 0.5s ease;
 }
 .hero {
   min-height: 70vh;
@@ -64,13 +66,12 @@ body {
   border-radius: 12px;
   box-shadow: 4px 4px 6px rgba(0, 0, 0, 0.1);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-  position: relative;
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 .menu-item:hover {
   transform: translateY(-4px);
-  box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 .site-footer {
   background-color: var(--color-dark);
@@ -110,10 +111,18 @@ body {
   background-color: var(--color-accent);
   color: var(--color-white);
   z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  animation: showButton linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0px 200px;
+  transition: transform 0.5s ease;
 }
 .back-to-top:hover {
   background-color: #a96a2c;
   color: var(--color-white);
+  transform: translateY(-3px);
+  transition: transform 0.5s ease;
 }
 a {
   color: var(--color-white);
@@ -130,6 +139,13 @@ section {
 nav {
   display: flex;
   gap: 24px;
+}
+
+@keyframes showButton {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 @media (min-width: 1024px) {
