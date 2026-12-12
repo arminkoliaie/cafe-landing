@@ -35,7 +35,6 @@ body {
   transition:
     transform 0.3s ease,
     background-color 0.3s ease;
-  animation: fadeUp 0.4s ease both;
 }
 .btn:hover {
   background-color: #a96a2c;
@@ -120,9 +119,6 @@ body {
   background-color: #a96a2c;
   color: var(--color-white);
   transform: translateY(-3px);
-  transition:
-    transform 0.3s ease,
-    background-color 0.3s ease;
 }
 a {
   color: var(--color-white);
@@ -203,16 +199,16 @@ section h2::after {
   }
 }
 .hero h1 {
-  animation: fadeUp 0.2s ease both;
+  animation: fadeUp 0.8s ease backwards;
 }
 .hero p {
-  animation: fadeUp 0.2s ease both;
+  animation: fadeUp 0.8s ease 0.2s backwards;
 }
 .btn {
-  animation: fadeUp 0.4s ease both;
+  animation: fadeUp 0.8s ease 0.4s backwards;
 }
 
-@keyframes New {
+@keyframes pulse {
   0% {
     transform: scale(1);
   }
@@ -223,14 +219,20 @@ section h2::after {
     transform: scale(1);
   }
 }
-
 .badge-new {
-  animation: New 2s ease-in-out infinite;
+  animation: pulse 2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
     transition: none !important;
+  }
+  .back-to-top {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      transform 0.3s ease,
+      background-color 0.3s ease;
   }
 }
